@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可复用模板 - 多AI协同开发体系</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .template-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 40px 0;
+        }
+        .template-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .template-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .template-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+        .template-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .template-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        .steps-horizontal {
+            display: flex;
+            gap: 24px;
+            margin: 40px 0;
+            overflow-x: auto;
+        }
+        .step-card {
+            flex: 1;
+            min-width: 280px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .step-badge {
+            width: 36px;
+            height: 36px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        .step-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .step-content {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">AI</div>
+                <span>Multi-AI Framework</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="architecture.html">体系架构</a></li>
+                <li><a href="tools.html">工具策略</a></li>
+                <li><a href="case.html">验证案例</a></li>
+                <li><a href="templates.html" class="active">可复用模板</a></li>
+                <li><a href="contact.html">联系我</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+            <a href="index.html">首页</a>
+            <a href="architecture.html">体系架构</a>
+            <a href="tools.html">工具策略</a>
+            <a href="case.html">验证案例</a>
+            <a href="templates.html" class="active">可复用模板</a>
+            <a href="contact.html">联系我</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- 模板展示 -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">模板包内容</h2>
+                <div class="template-showcase">
+                    <div class="template-card">
+                        <div class="template-icon">📁</div>
+                        <h3 class="template-title">目录结构模板</h3>
+                        <p class="template-desc">双层架构、团队分工、文件命名规范</p>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-icon">📝</div>
+                        <h3 class="template-title">Skill模板</h3>
+                        <p class="template-desc">各角色AI的激活指令和记忆文件</p>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-icon">📋</div>
+                        <h3 class="template-title">流程模板</h3>
+                        <p class="template-desc">审核申请、工作日志、决策记录</p>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-icon">⚙️</div>
+                        <h3 class="template-title">工具配置模板</h3>
+                        <p class="template-desc">AI分层配置、同步设置、备份策略</p>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-icon">📊</div>
+                        <h3 class="template-title">成本监控工具</h3>
+                        <p class="template-desc">成本追踪、预算预警、优化建议</p>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-icon">📖</div>
+                        <h3 class="template-title">使用说明书</h3>
+                        <p class="template-desc">快速开始、常见问题、进阶技巧</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 快速开始横向展示 -->
+        <section class="section" style="background: var(--bg-secondary);">
+            <div class="container">
+                <h2 class="section-title">快速开始（3步搭建）</h2>
+                <div class="steps-horizontal">
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-badge">1</div>
+                            <h3 class="step-title">复制目录结构</h3>
+                        </div>
+                        <div class="step-content">
+                            下载目录结构模板，解压到项目文件夹，重命名为你的项目名称
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-badge">2</div>
+                            <h3 class="step-title">修改Skill文件</h3>
+                        </div>
+                        <div class="step-content">
+                            修改项目名称、技术栈、当前阶段、重点任务等信息
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-badge">3</div>
+                            <h3 class="step-title">启动AI窗口</h3>
+                        </div>
+                        <div class="step-content">
+                            打开4个AI对话窗口，分别加载总工程师、架构师等Skill
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <span class="footer-name">赵梦婷</span>
+                    <span class="footer-divider">|</span>
+                    <span class="footer-job">求职意向：AI 产品助理 / AI 售前顾问</span>
+                </div>
+                <div class="footer-right">
+                    <span class="footer-contact">邮箱：<a href="mailto:mengtingthea@163.com">mengtingthea@163.com</a></span>
+                    <span class="footer-contact">电话：187-2530-3017</span>
+                    <span class="footer-location">上海</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        if (mobileMenuBtn && mobileNav) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileNav.classList.toggle('active');
+            });
+            
+            // 点击菜单项后关闭菜单
+            mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileNav.classList.remove('active');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

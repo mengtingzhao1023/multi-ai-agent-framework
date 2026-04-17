@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>验证案例 - 多AI协同开发体系</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .project-showcase {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .project-link {
+            margin-bottom: 24px;
+        }
+        .project-link a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--accent);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .project-link a:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+        .project-screenshot {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+        .project-screenshot img {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        /* 新的左右布局样式 */
+        .project-showcase-new {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 40px;
+            align-items: start;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .project-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-screenshot-new {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid var(--border);
+        }
+        .project-screenshot-new img {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            display: block;
+        }
+        .project-right {
+            position: sticky;
+            top: 100px;
+        }
+        .project-info-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .info-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .info-row:last-of-type {
+            border-bottom: none;
+        }
+        .info-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        .info-value {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            text-align: right;
+        }
+        .visit-btn {
+            display: block;
+            width: 100%;
+            margin-top: 16px;
+            padding: 12px 20px;
+            background: var(--accent);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+        .visit-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+        @media (max-width: 900px) {
+            .project-showcase-new {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .project-right {
+                position: static;
+            }
+        }
+        .workflow-step {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+        .workflow-step h4 {
+            font-size: 16px;
+            color: var(--accent);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .step-content {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .step-content strong {
+            color: var(--text-primary);
+        }
+        .dev-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 16px 0;
+        }
+        .dev-card {
+            background: #F8F9FA;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+        .dev-card h5 {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+        .dev-card .duty {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .checklist {
+            list-style: none;
+        }
+        .checklist li {
+            padding: 8px 0;
+            padding-left: 28px;
+            position: relative;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .checklist li::before {
+            content: '☐';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+        .checklist li.checked::before {
+            content: '☑';
+            color: #10B981;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .team-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .team-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .team-role {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        .team-duty {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        .backup-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 24px;
+        }
+        .backup-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+        .backup-card h4 {
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+        .backup-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+        .backup-card .status {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #10B981;
+            color: white;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        .result-highlight {
+            background: #F0FDF4;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 32px;
+            text-align: center;
+        }
+        .result-highlight h4 {
+            color: #16A34A;
+            margin-bottom: 16px;
+        }
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .result-item {
+            text-align: center;
+        }
+        .result-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .result-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">AI</div>
+                <span>Multi-Agent DevOps</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="architecture.html">体系架构</a></li>
+                <li><a href="tools.html">工具策略</a></li>
+                <li><a href="case.html" class="active">验证案例</a></li>
+                <li><a href="templates.html">可复用模板</a></li>
+                <li><a href="contact.html">联系我</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+            <a href="index.html">首页</a>
+            <a href="architecture.html">体系架构</a>
+            <a href="tools.html">工具策略</a>
+            <a href="case.html" class="active">验证案例</a>
+            <a href="templates.html">可复用模板</a>
+            <a href="contact.html">联系我</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- 项目简介 -->
+        <section class="section">
+            <div class="container">
+                <div class="project-showcase-new">
+                    <!-- 左侧：塔罗项目首页截图 -->
+                    <div class="project-left">
+                        <div class="project-screenshot-new">
+                            <img src="首页截图.png" alt="塔罗师智能工作平台首页" />
+                        </div>
+                    </div>
+                    <!-- 右侧：项目信息 -->
+                    <div class="project-right">
+                        <div class="project-info-card">
+                            <h3 class="info-title">项目信息</h3>
+                            <div class="info-row">
+                                <span class="info-label">名称</span>
+                                <span class="info-value">塔罗师智能工作平台</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">类型</span>
+                                <span class="info-value">动态Web应用（PWA）</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">特点</span>
+                                <span class="info-value">前后端分离架构</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">技术栈</span>
+                                <span class="info-value">IndexedDB + Supabase</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">开发周期</span>
+                                <span class="info-value">5周（预估8周）</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">团队配置</span>
+                                <span class="info-value">1人 + 11个AI窗口</span>
+                            </div>
+                            <a href="https://tarot.example.com" target="_blank" class="visit-btn">🌐 访问塔罗工具站</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目成果 -->
+        <section class="section" style="background: var(--bg-secondary);">
+            <div class="container">
+                <h2 class="section-title">项目成果数据</h2>
+                <p class="section-desc">多-Agent并行开发流水线在实际项目中的验证效果</p>
+
+                <div class="result-highlight">
+                    <h4>✅ 相比传统单窗口开发，效率与质量双提升</h4>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <div class="result-value">5周</div>
+                            <div class="result-label">实际开发周期<br>（预估8周）</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">40%</div>
+                            <div class="result-label">效率提升<br>并行开发</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">70%</div>
+                            <div class="result-label">成本节省<br>分层工具策略</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">90%+</div>
+                            <div class="result-label">审核通过率<br>双层质检</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 完整开发链路演示 -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">完整开发链路实战演示</h2>
+                <p class="section-desc">以"抽牌记录保存"功能为例，展示从需求到交付的全流程</p>
+
+                <!-- Step 1: 需求定稿 -->
+                <div class="workflow-step">
+                    <h4>📋 Step 1: 需求定稿</h4>
+                    <div class="step-content">
+                        <p><strong>产品经理AI：</strong>输出PRD文档，明确功能边界</p>
+                        <ul style="margin: 8px 0; padding-left: 20px;">
+                            <li>用户抽牌后需要保存记录（牌面、解读、时间）</li>
+                            <li>支持本地存储（离线可用）+ 云端同步</li>
+                            <li>数据需与客户端关联，支持历史记录查询</li>
+                        </ul>
+                        <p style="margin-top: 12px;"><strong>总工程师AI：</strong>审核PRD，确认技术可行性</p>
+                    </div>
+                </div>
+
+                <!-- Step 2: 制定全局规范 -->
+                <div class="workflow-step">
+                    <h4>📋 Step 2: 制定全局工程规范</h4>
+                    <div class="step-content">
+                        <p><strong>总工程师AI输出规范文档：</strong></p>
+                        <ul style="margin: 8px 0; padding-left: 20px;">
+                            <li>接口契约：storage.saveDrawRecord(record) → Promise&lt;id&gt;</li>
+                            <li>数据格式：{cards, interpretation, client_id, created_at}</li>
+                            <li>错误处理：统一Error对象，包含code和message</li>
+                            <li>代码规范：ES6模块、async/await、JSDoc注释</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 3: 前置检索开源方案 -->
+                <div class="workflow-step">
+                    <h4>📋 Step 3: 前置检索成熟开源方案</h4>
+                    <div class="step-content">
+                        <p><strong>技术负责人AI评估：</strong></p>
+                        <ul style="margin: 8px 0; padding-left: 20px;">
+                            <li>✅ 本地存储：使用浏览器原生IndexedDB API</li>
+                            <li>✅ 云端同步：采用Supabase（开源BaaS，支持实时同步）</li>
+                            <li>✅ 数据封装：自研storage.js统一封装层（参考localForage设计）</li>
+                            <li>❌ 拒绝从零手搓数据库底层，优先使用成熟方案</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 4: 角色拆分并行开发 -->
+                <div class="workflow-step">
+                    <h4>📋 Step 4: 角色拆分、多窗口并行分工</h4>
+                    <div class="step-content">
+                        <p><strong>总工程师AI任务分配：</strong></p>
+                        <div class="dev-grid">
+                            <div class="dev-card">
+                                <h5>前端工程师A</h5>
+                                <div class="duty">抽牌页面UI<br>保存按钮交互<br>调用storage API</div>
+                            </div>
+                            <div class="dev-card">
+                                <h5>中端工程师</h5>
+                                <div class="duty">storage.js封装<br>IndexedDB + Supabase<br>离线同步逻辑</div>
+                            </div>
+                            <div class="dev-card">
+                                <h5>后端工程师</h5>
+                                <div class="duty">Supabase表设计<br>RLS权限配置<br>触发器设置</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: 独立开发 -->
+                <div class="workflow-step">
+                    <h4>📋 Step 5: 前端/后端独立开发</h4>
+                    <div class="step-content">
+                        <p><strong>各端按接口契约并行开发：</strong></p>
+                        <ul style="margin: 8px 0; padding-left: 20px;">
+                            <li>前端：实现抽牌动画、保存按钮、调用storage.saveDrawRecord()</li>
+                            <li>中端：封装IndexedDB操作、集成Supabase客户端、处理离线标记</li>
+                            <li>后端：创建draw_records表、配置用户级RLS、设置自动时间戳</li>
+                        </ul>
+                        <p style="text-align: center; color: var(--accent); margin-top: 12px;">⚠️ 每10轮对话更新各自Skill记忆，确保上下文连贯</p>
+                    </div>
+                </div>
+
+                <!-- Step 6: 分项自查 -->
+                <div class="workflow-step">
+                    <h4>📋 Step 6: 各端工程师分项自查</h4>
+                    <div class="step-content">
+                        <p><strong>自查清单：</strong></p>
+                        <ul class="checklist">
+                            <li class="checked"><strong>前端自查：</strong>UI符合设计稿、按钮交互流畅、错误提示友好</li>
+                            <li class="checked"><strong>中端自查：</strong>接口符合契约、IndexedDB写入成功、Supabase同步正常</li>
+                            <li class="checked"><strong>后端自查：</strong>表结构合理、RLS权限正确、API响应符合预期</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 7: 全局终审 -->
+                <div class="workflow-step">
+                    <h4>📋 Step 7: 总工程师全局终审</h4>
+                    <div class="step-content">
+                        <p><strong>终审检查项：</strong></p>
+                        <ul class="checklist">
+                            <li class="checked"><strong>代码规范：</strong>符合ES6标准、注释完整、无冗余代码</li>
+                            <li class="checked"><strong>前后端联动：</strong>接口契约一致、数据格式匹配、错误处理统一</li>
+                            <li class="checked"><strong>全局一致性：</strong>storage.js设计符合整体架构、可复用到其他模块</li>
+                            <li class="checked"><strong>隐藏BUG排查：</strong>边界情况处理、并发写入安全、离线场景覆盖</li>
+                        </ul>
+                        <div style="margin-top: 20px; padding: 16px; background: #F0FDF4; border-radius: 8px; color: #16A34A; font-weight: 600;">
+                            ✅ 终审通过：符合全局规范，可合并到主分支
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 8: 版本收敛交付 -->
+                <div class="workflow-step">
+                    <h4>📋 Step 8: 模块冻结版本收敛交付</h4>
+                    <div class="step-content">
+                        <p><strong>交付物：</strong></p>
+                        <ul style="margin: 8px 0; padding-left: 20px;">
+                            <li>✅ 前端代码：draw.html + 抽牌组件</li>
+                            <li>✅ 中端代码：storage.js（统一数据层）</li>
+                            <li>✅ 后端配置：Supabase数据库 + RLS策略</li>
+                            <li>✅ 接口文档：storage API使用说明</li>
+                            <li>✅ 测试报告：单元测试 + 集成测试通过</li>
+                        </ul>
+                        <p style="margin-top: 12px;"><strong>项目经理AI：</strong>模块冻结，归档至00-项目总览/，标记为已完成</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI团队配置 -->
+        <section class="section" style="background: var(--bg-secondary);">
+            <div class="container">
+                <h2 class="section-title">AI团队配置</h2>
+                <p class="section-desc">11个AI窗口协同，覆盖全流程</p>
+
+                <div style="margin-bottom: 32px;">
+                    <h3 style="font-size: 16px; margin-bottom: 16px;">全局约束层（4个窗口）</h3>
+                    <div class="team-grid">
+                        <div class="team-card">
+                            <div class="team-role">产品经理AI</div>
+                            <div class="team-duty">需求定稿<br>PRD输出</div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-role">架构师AI</div>
+                            <div class="team-duty">技术选型<br>开源评估</div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-role">技术负责人AI</div>
+                            <div class="team-duty">规范制定<br>代码审查</div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-role">总工程师AI</div>
+                            <div class="team-duty">任务拆分<br>全局终审</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 16px; margin-bottom: 16px;">执行开发层（7个窗口）</h3>
+                    <div class="team-grid">
+                        <div class="team-card">
+                            <div class="team-role">前端工程师A</div>
+                            <div class="team-duty">抽牌模块<br>每10轮更新</div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-role">前端工程师B</div>
+                            <div class="team-duty">客户管理<br>每10轮更新</div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-role">前端工程师C</div>
+                            <div class="team-duty">学习区<br>每10轮更新</div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-role">前端工程师D</div>
+                            <div class="team-duty">AI教练<br>每10轮更新</div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-role">中端工程师</div>
+                            <div class="team-duty">数据层<br>每10轮更新</div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-role">后端工程师API</div>
+                            <div class="team-duty">接口开发<br>每10轮更新</div>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-role">后端工程师DB</div>
+                            <div class="team-duty">数据库<br>每10轮更新</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 双备份机制 -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">双备份双路径保存机制</h2>
+                <p class="section-desc">安全策略：三线保存，防止数据丢失</p>
+
+                <div class="backup-grid">
+                    <div class="backup-card">
+                        <h4>📁 路径1：开发路径</h4>
+                        <p>实时编辑</p>
+                        <p>塔罗项目/src/...</p>
+                        <p>用途：日常开发</p>
+                        <span class="status">✅ 实时</span>
+                    </div>
+                    <div class="backup-card">
+                        <h4>💾 路径2：备份路径</h4>
+                        <p>自动备份</p>
+                        <p>塔罗项目/.backup/...</p>
+                        <p>用途：防误删、历史版本</p>
+                        <span class="status">✅ 自动</span>
+                    </div>
+                    <div class="backup-card">
+                        <h4>☁️ 路径3：云盘同步</h4>
+                        <p>Syncthing</p>
+                        <p>000同步/塔罗/...</p>
+                        <p>用途：双设备同步</p>
+                        <span class="status">✅ 实时</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 32px; padding: 24px; background: #F0FDF4; border-radius: 12px;">
+                    <h4 style="color: #16A34A; margin-bottom: 12px;">效果</h4>
+                    <ul style="list-style: none; color: var(--text-secondary);">
+                        <li>• 本地双路径：防止单点故障（误删、硬盘损坏）</li>
+                        <li>• 云端同步：双设备实时同步，零冲突开发</li>
+                        <li>• 历史版本：可回溯任意时间点的文件状态</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <span class="footer-name">赵梦婷</span>
+                    <span class="footer-divider">|</span>
+                    <span class="footer-job">求职意向：AI 产品助理 / AI 售前顾问</span>
+                </div>
+                <div class="footer-right">
+                    <span class="footer-contact">邮箱：<a href="mailto:mengtingthea@163.com">mengtingthea@163.com</a></span>
+                    <span class="footer-contact">电话：187-2530-3017</span>
+                    <span class="footer-location">上海</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        if (mobileMenuBtn && mobileNav) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileNav.classList.toggle('active');
+            });
+            
+            // 点击菜单项后关闭菜单
+            mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileNav.classList.remove('active');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

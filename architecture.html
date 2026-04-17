@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>体系架构 - 多AI协同开发体系</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        .layer-stack { max-width: 700px; }
+        .architecture-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin: 40px auto;
+            max-width: 800px;
+        }
+        .arch-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .arch-box {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+        .arch-box:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .arch-box.highlight {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(255, 255, 255, 0.8) 100%);
+        }
+        .arch-box-number {
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        .arch-box-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+        .arch-box-desc {
+            font-size: 10px;
+            color: var(--text-secondary);
+            line-height: 1.3;
+        }
+        .arch-arrow-right {
+            color: var(--accent);
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .arch-arrow-down {
+            color: var(--accent);
+            font-size: 16px;
+            font-weight: bold;
+            margin: 4px 0;
+        }
+        .mermaid {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+        .workflow-step-detail {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+        .workflow-step-detail h4 {
+            font-size: 16px;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .workflow-step-detail p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        .workflow-step-detail ul {
+            margin-top: 12px;
+            padding-left: 20px;
+        }
+        .workflow-step-detail li {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin: 8px 0;
+        }
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin: 40px 0;
+        }
+        .compare-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+        }
+        .compare-card h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+        .compare-list {
+            list-style: none;
+        }
+        .compare-list li {
+            padding: 8px 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+        .compare-list li:last-child {
+            border-bottom: none;
+        }
+        /* 完整开发链路流程图样式 */
+        .workflow-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin: 40px auto;
+            max-width: 1000px;
+        }
+        .workflow-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .workflow-box {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            min-width: 110px;
+        }
+        .workflow-box:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .workflow-box.highlight {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(255, 255, 255, 0.8) 100%);
+        }
+        .workflow-step-num {
+            font-size: 10px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .workflow-step-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        .workflow-step-desc {
+            font-size: 10px;
+            color: var(--text-secondary);
+            line-height: 1.3;
+        }
+        .workflow-arrow {
+            color: var(--accent);
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .workflow-arrow-down {
+            color: var(--accent);
+            font-size: 16px;
+            font-weight: bold;
+            margin: 4px 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">AI</div>
+                <span>Multi-Agent DevOps</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="architecture.html" class="active">体系架构</a></li>
+                <li><a href="tools.html">工具策略</a></li>
+                <li><a href="case.html">验证案例</a></li>
+                <li><a href="templates.html">可复用模板</a></li>
+                <li><a href="contact.html">联系我</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+            <a href="index.html">首页</a>
+            <a href="architecture.html" class="active">体系架构</a>
+            <a href="tools.html">工具策略</a>
+            <a href="case.html">验证案例</a>
+            <a href="templates.html">可复用模板</a>
+            <a href="contact.html">联系我</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- 完整开发链路 -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">完整开发链路</h2>
+                <p class="section-desc">从需求到交付的全流程工程化管理</p>
+
+                <!-- 完整开发链路流程图 -->
+                <div class="workflow-flow">
+                    <div class="workflow-row">
+                        <div class="workflow-box">
+                            <div class="workflow-step-num">Step 1</div>
+                            <div class="workflow-step-title">需求定稿</div>
+                            <div class="workflow-step-desc">PRD文档定稿</div>
+                        </div>
+                        <div class="workflow-arrow">→</div>
+                        <div class="workflow-box">
+                            <div class="workflow-step-num">Step 2</div>
+                            <div class="workflow-step-title">制定全局规范</div>
+                            <div class="workflow-step-desc">工程标准定义</div>
+                        </div>
+                        <div class="workflow-arrow">→</div>
+                        <div class="workflow-box">
+                            <div class="workflow-step-num">Step 3</div>
+                            <div class="workflow-step-title">检索开源轮子</div>
+                            <div class="workflow-step-desc">优先复用方案</div>
+                        </div>
+                        <div class="workflow-arrow">→</div>
+                        <div class="workflow-box">
+                            <div class="workflow-step-num">Step 4</div>
+                            <div class="workflow-step-title">角色拆分并行</div>
+                            <div class="workflow-step-desc">多窗口分工</div>
+                        </div>
+                        <div class="workflow-arrow">→</div>
+                        <div class="workflow-box">
+                            <div class="workflow-step-num">Step 5</div>
+                            <div class="workflow-step-title">独立开发</div>
+                            <div class="workflow-step-desc">前后端并行</div>
+                        </div>
+                    </div>
+                    <div class="workflow-arrow-down">↓</div>
+                    <div class="workflow-row">
+                        <div class="workflow-box">
+                            <div class="workflow-step-num">Step 6</div>
+                            <div class="workflow-step-title">分项自查</div>
+                            <div class="workflow-step-desc">代码审查</div>
+                        </div>
+                        <div class="workflow-arrow">→</div>
+                        <div class="workflow-box highlight">
+                            <div class="workflow-step-num">Step 7</div>
+                            <div class="workflow-step-title">全局终审</div>
+                            <div class="workflow-step-desc">质量把关</div>
+                        </div>
+                        <div class="workflow-arrow">→</div>
+                        <div class="workflow-box">
+                            <div class="workflow-step-num">Step 8</div>
+                            <div class="workflow-step-title">版本收敛</div>
+                            <div class="workflow-step-desc">模块冻结</div>
+                        </div>
+                        <div class="workflow-arrow">→</div>
+                        <div class="workflow-box highlight">
+                            <div class="workflow-step-num">Step 9</div>
+                            <div class="workflow-step-title">交付上线</div>
+                            <div class="workflow-step-desc">版本发布</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-step-detail">
+                    <h4>📋 Step 1: 需求定稿</h4>
+                    <p>产品经理AI与总工程师AI协同，完成PRD文档定稿，明确功能边界、技术选型、交付标准。</p>
+                    <ul>
+                        <li>输出：产品需求文档(PRD)、技术架构初稿</li>
+                        <li>参与角色：产品经理AI、总工程师AI</li>
+                    </ul>
+                </div>
+
+                <div class="workflow-step-detail">
+                    <h4>📋 Step 2: 制定全局工程规范</h4>
+                    <p>总工程师AI制定统一的代码规范、接口契约、目录结构、命名规则，前置约束所有子团队AI。</p>
+                    <ul>
+                        <li>输出：工程规范文档、接口契约、目录模板</li>
+                        <li>参与角色：总工程师AI、架构师AI</li>
+                    </ul>
+                </div>
+
+                <div class="workflow-step-detail">
+                    <h4>📋 Step 3: 前置检索成熟开源轮子</h4>
+                    <p>技术负责人AI检索开源社区成熟方案，优先复用现有代码，拒绝AI从零手搓底层，减少无效开发。</p>
+                    <ul>
+                        <li>输出：技术选型报告、开源组件清单、复用代码库</li>
+                        <li>参与角色：技术负责人AI</li>
+                    </ul>
+                </div>
+
+                <div class="workflow-step-detail">
+                    <h4>📋 Step 4: 角色拆分、多窗口并行分工</h4>
+                    <p>总工程师AI根据模块拆分角色，激活各工程师AI并行开发，每个AI独立Memory Skill记录上下文。</p>
+                    <ul>
+                        <li>输出：任务分配表、各工程师激活指令</li>
+                        <li>参与角色：总工程师AI、各端工程师AI</li>
+                    </ul>
+                </div>
+
+                <div class="workflow-step-detail">
+                    <h4>📋 Step 5: 前端/后端独立开发</h4>
+                    <p>各端工程师AI按照接口契约独立开发，遵循全局规范，每10轮对话自动更新Skill记忆。</p>
+                    <ul>
+                        <li>输出：前端代码、后端代码、单元测试</li>
+                        <li>参与角色：前端工程师AI、后端工程师AI、中端工程师AI</li>
+                    </ul>
+                </div>
+
+                <div class="workflow-step-detail">
+                    <h4>📋 Step 6: 各端工程师分项自查</h4>
+                    <p>各端工程师AI完成开发后进行自查：代码规范、接口对齐、单元测试、文档完整性。</p>
+                    <ul>
+                        <li>输出：自查报告、测试用例结果、接口文档</li>
+                        <li>参与角色：各端工程师AI</li>
+                    </ul>
+                </div>
+
+                <div class="workflow-step-detail">
+                    <h4>📋 Step 7: 总工程师全局终审</h4>
+                    <p>总工程师AI进行全局终审：校验代码规范、前后端联动、全局一致性、隐藏BUG排查。</p>
+                    <ul>
+                        <li>输出：终审报告、修改意见、合并许可</li>
+                        <li>参与角色：总工程师AI、技术负责人AI</li>
+                    </ul>
+                </div>
+
+                <div class="workflow-step-detail">
+                    <h4>📋 Step 8: 模块冻结版本收敛交付</h4>
+                    <p>通过终审的模块冻结版本，收敛到主分支，完成交付上线。</p>
+                    <ul>
+                        <li>输出：生产环境部署、版本发布、文档归档</li>
+                        <li>参与角色：项目经理AI</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10层架构 -->
+        <section class="section" style="background: var(--bg-secondary);">
+            <div class="container">
+                <h2 class="section-title">10层闭环架构</h2>
+                <p class="section-desc">支撑完整开发链路的基础设施</p>
+
+                <div class="architecture-flow">
+                    <!-- 第一行 L1-L5 -->
+                    <div class="arch-row">
+                        <div class="arch-box">
+                            <div class="arch-box-number">L1</div>
+                            <div class="arch-box-title">规则层</div>
+                            <div class="arch-box-desc">工程规范制定</div>
+                        </div>
+                        <div class="arch-arrow-right">→</div>
+                        <div class="arch-box">
+                            <div class="arch-box-number">L2</div>
+                            <div class="arch-box-title">记忆层</div>
+                            <div class="arch-box-desc">Skill上下文</div>
+                        </div>
+                        <div class="arch-arrow-right">→</div>
+                        <div class="arch-box">
+                            <div class="arch-box-number">L3</div>
+                            <div class="arch-box-title">模板层</div>
+                            <div class="arch-box-desc">代码模板库</div>
+                        </div>
+                        <div class="arch-arrow-right">→</div>
+                        <div class="arch-box highlight">
+                            <div class="arch-box-number">L4</div>
+                            <div class="arch-box-title">架构层</div>
+                            <div class="arch-box-desc">双层目录</div>
+                        </div>
+                        <div class="arch-arrow-right">→</div>
+                        <div class="arch-box">
+                            <div class="arch-box-number">L5</div>
+                            <div class="arch-box-title">同步层</div>
+                            <div class="arch-box-desc">双设备同步</div>
+                        </div>
+                    </div>
+                    <!-- 向下箭头 -->
+                    <div class="arch-arrow-down">↓</div>
+                    <!-- 第二行 L6-L10 -->
+                    <div class="arch-row">
+                        <div class="arch-box">
+                            <div class="arch-box-number">L6</div>
+                            <div class="arch-box-title">调度层</div>
+                            <div class="arch-box-desc">并行开发</div>
+                        </div>
+                        <div class="arch-arrow-right">→</div>
+                        <div class="arch-box">
+                            <div class="arch-box-number">L7</div>
+                            <div class="arch-box-title">质检层</div>
+                            <div class="arch-box-desc">双层审查</div>
+                        </div>
+                        <div class="arch-arrow-right">→</div>
+                        <div class="arch-box">
+                            <div class="arch-box-number">L8</div>
+                            <div class="arch-box-title">安全层</div>
+                            <div class="arch-box-desc">双路径备份</div>
+                        </div>
+                        <div class="arch-arrow-right">→</div>
+                        <div class="arch-box">
+                            <div class="arch-box-number">L9</div>
+                            <div class="arch-box-title">归档层</div>
+                            <div class="arch-box-desc">知识沉淀</div>
+                        </div>
+                        <div class="arch-arrow-right">→</div>
+                        <div class="arch-box highlight">
+                            <div class="arch-box-number">L10</div>
+                            <div class="arch-box-title">交付层</div>
+                            <div class="arch-box-desc">版本收敛</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 外层vs内层对比 -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">双层架构分工</h2>
+                <p class="section-desc">全局约束层与执行开发层的职责分离</p>
+
+                <div class="compare-grid">
+                    <div class="compare-card">
+                        <h3>🎯 外层全局约束层</h3>
+                        <ul class="compare-list">
+                            <li><strong>需求定稿</strong> - PRD文档审核，功能边界确认</li>
+                            <li><strong>规范制定</strong> - 工程标准、接口契约定义</li>
+                            <li><strong>技术选型</strong> - 开源方案检索，复用策略制定</li>
+                            <li><strong>任务拆分</strong> - 角色分配，并行策略规划</li>
+                            <li><strong>全局终审</strong> - 代码规范、联动一致性校验</li>
+                            <li><strong>版本收敛</strong> - 模块冻结，交付把关</li>
+                        </ul>
+                    </div>
+                    <div class="compare-card">
+                        <h3>⚡ 内层执行开发层</h3>
+                        <ul class="compare-list">
+                            <li><strong>独立开发</strong> - 按接口契约并行编码</li>
+                            <li><strong>规范遵循</strong> - 严格执行全局工程标准</li>
+                            <li><strong>单元测试</strong> - 模块级功能验证</li>
+                            <li><strong>分项自查</strong> - 代码质量、文档完整性检查</li>
+                            <li><strong>接口对齐</strong> - 前后端契约一致性确认</li>
+                            <li><strong>记忆更新</strong> - 每10轮对话更新Skill</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <span class="footer-name">赵梦婷</span>
+                    <span class="footer-divider">|</span>
+                    <span class="footer-job">求职意向：AI 产品助理 / AI 售前顾问</span>
+                </div>
+                <div class="footer-right">
+                    <span class="footer-contact">邮箱：<a href="mailto:mengtingthea@163.com">mengtingthea@163.com</a></span>
+                    <span class="footer-contact">电话：187-2530-3017</span>
+                    <span class="footer-location">上海</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        if (mobileMenuBtn && mobileNav) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileNav.classList.toggle('active');
+            });
+            
+            // 点击菜单项后关闭菜单
+            mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileNav.classList.remove('active');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我 - 多AI协同开发体系</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-section {
+            text-align: center;
+            padding: 60px 0;
+        }
+        .avatar {
+            width: 120px;
+            height: 160px;
+            margin: 0 auto 24px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .profile-title {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+        .profile-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto 24px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">AI</div>
+                <span>Multi-AI Framework</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="architecture.html">体系架构</a></li>
+                <li><a href="tools.html">工具策略</a></li>
+                <li><a href="case.html">验证案例</a></li>
+                <li><a href="templates.html">可复用模板</a></li>
+                <li><a href="contact.html" class="active">联系我</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+            <a href="index.html">首页</a>
+            <a href="architecture.html">体系架构</a>
+            <a href="tools.html">工具策略</a>
+            <a href="case.html">验证案例</a>
+            <a href="templates.html">可复用模板</a>
+            <a href="contact.html" class="active">联系我</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="profile-section" style="padding-top: 100px;">
+            <div class="container">
+                <div class="avatar">
+                    <img src="照片.png" alt="赵梦婷" />
+                </div>
+                <h2 class="profile-name">赵梦婷</h2>
+                <p class="profile-title">AI产品经理助理候选人</p>
+                <p class="profile-desc">
+                    多AI协同开发体系设计者，专注于AI工程化和人机协作研究。<br>
+                    相信好的AI协作体系，能让1个人拥有多个人的生产力。
+                </p>
+                <a href="../../../简历/赵梦婷AI产品助理简历.pdf" class="btn btn-primary" download style="margin-top: 8px;">📄 下载简历</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <span class="footer-name">赵梦婷</span>
+                    <span class="footer-divider">|</span>
+                    <span class="footer-job">求职意向：AI 产品助理 / AI 售前顾问</span>
+                </div>
+                <div class="footer-right">
+                    <span class="footer-contact">邮箱：<a href="mailto:mengtingthea@163.com">mengtingthea@163.com</a></span>
+                    <span class="footer-contact">电话：187-2530-3017</span>
+                    <span class="footer-location">上海</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        if (mobileMenuBtn && mobileNav) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileNav.classList.toggle('active');
+            });
+            
+            // 点击菜单项后关闭菜单
+            mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileNav.classList.remove('active');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

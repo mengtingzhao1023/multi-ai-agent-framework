@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工具策略 - 多AI协同开发体系</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 横向对比布局 */
+        .two-tier { 
+            display: flex; 
+            justify-content: center; 
+            align-items: stretch;
+            gap: 24px;
+            max-width: 900px; 
+            margin: 40px auto; 
+        }
+        .tier-card { 
+            flex: 0 0 calc(50% * 0.8); 
+            background: var(--card-bg); 
+            backdrop-filter: blur(10px); 
+            border: 2px solid var(--border); 
+            border-radius: 16px; 
+            padding: 24px; 
+            transition: all 0.3s ease; 
+        }
+        .tier-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-4px); }
+        .tier-card.decision { border-color: #2563EB; background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(255, 255, 255, 0.8) 100%); }
+        .tier-card.execution { border-color: #10B981; background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(255, 255, 255, 0.8) 100%); }
+        .tier-arrow { 
+            color: var(--accent); 
+            font-size: 28px; 
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        .tier-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .tier-icon { font-size: 32px; }
+        .tier-title { font-size: 20px; font-weight: 700; }
+        .tier-subtitle { font-size: 14px; color: var(--text-secondary); }
+        .tier-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+        .tool-tag { background: white; border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px; font-size: 13px; }
+        .tier-duties { list-style: none; margin-top: 16px; }
+        .tier-duties li { padding: 6px 0; font-size: 14px; color: var(--text-secondary); padding-left: 20px; position: relative; }
+        .tier-duties li::before { content: '•'; position: absolute; left: 0; color: var(--accent); }
+        .tier-stats { display: flex; gap: 24px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+        .tier-stat { text-align: center; }
+        .tier-stat-value { font-size: 20px; font-weight: 700; color: var(--accent); }
+        .tier-stat-label { font-size: 12px; color: var(--text-secondary); }
+        .cost-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .cost-table th, .cost-table td { padding: 16px; text-align: left; border-bottom: 1px solid var(--border); }
+        .cost-table th { background: #F8F9FA; font-weight: 600; }
+        .cost-table td:last-child { color: #10B981; font-weight: 600; }
+        .restart-instruction { background: #0F172A; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin: 20px 0; overflow-x: auto; }
+        .restart-instruction h4 { color: #60A5FA; margin-bottom: 16px; }
+        .restart-instruction pre { font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.8; color: #E2E8F0; white-space: pre-wrap; word-wrap: break-word; }
+        .restart-instruction .comment { color: #64748B; }
+        .restart-instruction .highlight { color: #F472B6; }
+        /* 响应式布局 */
+        @media (max-width: 768px) {
+            .two-tier { 
+                flex-direction: column;
+                align-items: center;
+            }
+            .tier-card { 
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 400px;
+            }
+            .tier-arrow {
+                transform: rotate(90deg);
+                margin: 8px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">AI</div>
+                <span>Multi-Agent DevOps</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="architecture.html">体系架构</a></li>
+                <li><a href="tools.html" class="active">工具策略</a></li>
+                <li><a href="case.html">验证案例</a></li>
+                <li><a href="templates.html">可复用模板</a></li>
+                <li><a href="contact.html">联系我</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+            <a href="index.html">首页</a>
+            <a href="architecture.html">体系架构</a>
+            <a href="tools.html" class="active">工具策略</a>
+            <a href="case.html">验证案例</a>
+            <a href="templates.html">可复用模板</a>
+            <a href="contact.html">联系我</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- 两层模型 -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">AI工具分层策略</h2>
+                <p class="section-desc">按任务复杂度分层使用AI工具，实现成本与效率的最优平衡</p>
+
+                <div class="two-tier">
+                    <div class="tier-card decision">
+                        <div class="tier-header">
+                            <span class="tier-icon">💎</span>
+                            <div>
+                                <div class="tier-title">决策层</div>
+                                <div class="tier-subtitle">复杂决策 / 架构设计</div>
+                            </div>
+                        </div>
+                        <div class="tier-tools">
+                            <span class="tool-tag">GPT-5</span>
+                            <span class="tool-tag">GPT-4</span>
+                            <span class="tool-tag">Claude-3-Opus</span>
+                            <span class="tool-tag">Gemini</span>
+                        </div>
+                        <ul class="tier-duties">
+                            <li>需求分析与PRD定稿</li>
+                            <li>系统架构设计</li>
+                            <li>全局工程规范制定</li>
+                            <li>技术选型与开源方案评估</li>
+                            <li>跨模块协调与冲突解决</li>
+                            <li>代码终审与质量把控</li>
+                        </ul>
+                        <div class="tier-stats">
+                            <div class="tier-stat">
+                                <div class="tier-stat-value">30%</div>
+                                <div class="tier-stat-label">调用占比</div>
+                            </div>
+                            <div class="tier-stat">
+                                <div class="tier-stat-value">80%</div>
+                                <div class="tier-stat-label">决策价值</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tier-arrow">→</div>
+
+                    <div class="tier-card execution">
+                        <div class="tier-header">
+                            <span class="tier-icon">⚡</span>
+                            <div>
+                                <div class="tier-title">执行层</div>
+                                <div class="tier-subtitle">编码实现 / 文档生成</div>
+                            </div>
+                        </div>
+                        <div class="tier-tools">
+                            <span class="tool-tag">Trae</span>
+                            <span class="tool-tag">Pixso</span>
+                            <span class="tool-tag">GPT-3.5</span>
+                            <span class="tool-tag">本地模型</span>
+                            <span class="tool-tag">国产AI工具</span>
+                        </div>
+                        <ul class="tier-duties">
+                            <li>按规范并行编码实现</li>
+                            <li>单元测试与接口文档</li>
+                            <li>技术文档与注释生成</li>
+                            <li>代码自查与基础优化</li>
+                            <li>高频调用任务处理</li>
+                            <li>每10轮对话更新Skill记忆</li>
+                        </ul>
+                        <div class="tier-stats">
+                            <div class="tier-stat">
+                                <div class="tier-stat-value">70%</div>
+                                <div class="tier-stat-label">调用占比</div>
+                            </div>
+                            <div class="tier-stat">
+                                <div class="tier-stat-value">低成本</div>
+                                <div class="tier-stat-label">高频策略</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px; padding: 20px; background: #F0FDF4; border-radius: 8px;">
+                    <p style="color: #16A34A;">策略：复杂决策用高级模型保证质量，高频执行用低成本工具控制预算</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background: var(--bg-secondary);">
+            <div class="container">
+                <h2 class="section-title">成本优化效果</h2>
+                <p class="section-desc">分层策略实现70%成本节省，同时保证核心决策质量</p>
+
+                <table class="cost-table">
+                    <thead>
+                        <tr>
+                            <th>开发场景</th>
+                            <th>单一高级模型</th>
+                            <th>分层策略</th>
+                            <th>成本节省</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>简单功能模块</td>
+                            <td>$10</td>
+                            <td>$3</td>
+                            <td>70%</td>
+                        </tr>
+                        <tr>
+                            <td>复杂业务模块</td>
+                            <td>$50</td>
+                            <td>$15</td>
+                            <td>70%</td>
+                        </tr>
+                        <tr>
+                            <td>日常维护迭代</td>
+                            <td>$5/天</td>
+                            <td>$1/天</td>
+                            <td>80%</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="background: white; border-radius: 12px; padding: 32px; margin-top: 32px;">
+                    <h3 style="margin-bottom: 20px;">月度成本对比</h3>
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: #FEF2F2; border-radius: 8px;">
+                            <span>单一高级模型方案</span>
+                            <span style="font-weight: 700; color: #DC2626;">$500/月</span>
+                        </div>
+                        <div style="text-align: center; color: var(--text-secondary);">↓</div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: #F0FDF4; border-radius: 8px;">
+                            <span>分层工具策略</span>
+                            <span style="font-weight: 700; color: #16A34A;">$150/月</span>
+                        </div>
+                        <div style="text-align: center; color: var(--text-secondary);">↓</div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; background: #EFF6FF; border-radius: 8px;">
+                            <span style="font-weight: 600;">实际节省</span>
+                            <span style="font-weight: 700; color: #2563EB; font-size: 20px;">$350/月（70%）</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">角色激活指令系统</h2>
+                <p class="section-desc">标准化Prompt实现上下文无缝衔接，确保多窗口协作一致性</p>
+
+                <div class="restart-instruction">
+                    <h4>🚀 AI总工程师激活指令</h4>
+                    <pre>
+<span class="comment"># 角色：AI总工程师 | 职责：全局架构设计与终审决策</span>
+
+<span class="highlight">【项目上下文】</span>
+项目：塔罗师智能工作平台
+类型：动态Web应用（PWA）
+技术栈：原生HTML/CSS/JS + IndexedDB + Supabase
+团队：1人 + 11个AI窗口（4全局 + 7执行）
+
+<span class="highlight">【当前阶段】</span>
+□ 需求定稿     □ 规范制定     □ 并行开发
+□ 分项自查     □ 全局终审     □ 版本交付
+
+<span class="highlight">【核心职责】</span>
+1. 制定全局工程规范（代码规范、接口契约、目录结构）
+2. 技术选型与开源方案评估，拒绝从零手搓
+3. 任务拆分与角色分配，激活多窗口并行
+4. 全局终审：代码规范、前后端联动、一致性校验
+5. 版本收敛与交付把关
+
+<span class="highlight">【工作规范】</span>
+- 所有决策记录在 00-项目总览/
+- 使用 P0-P3 文档命名规范
+- 审核通过后方可合并主分支
+- 每10轮对话更新总工程师Skill
+
+<span class="comment"># 确认理解后回复："总工程师已就位，等待指令"</span>
+                    </pre>
+                </div>
+
+                <div style="background: #F0FDF4; border-radius: 12px; padding: 24px; margin-top: 32px;">
+                    <h4 style="color: #16A34A; margin-bottom: 12px;">✅ 指令系统价值</h4>
+                    <ul style="list-style: none; color: var(--text-secondary);">
+                        <li>• 新建对话一键激活，无需重复交代背景</li>
+                        <li>• 角色边界清晰，避免AI职责混乱</li>
+                        <li>• 上下文无缝衔接，多窗口协作一致</li>
+                        <li>• 工程化思维显性化，区别于随意多开窗口</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <span class="footer-name">赵梦婷</span>
+                    <span class="footer-divider">|</span>
+                    <span class="footer-job">求职意向：AI 产品助理 / AI 售前顾问</span>
+                </div>
+                <div class="footer-right">
+                    <span class="footer-contact">邮箱：<a href="mailto:mengtingthea@163.com">mengtingthea@163.com</a></span>
+                    <span class="footer-contact">电话：187-2530-3017</span>
+                    <span class="footer-location">上海</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        if (mobileMenuBtn && mobileNav) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileNav.classList.toggle('active');
+            });
+            
+            // 点击菜单项后关闭菜单
+            mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileNav.classList.remove('active');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
